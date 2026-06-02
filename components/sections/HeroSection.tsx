@@ -12,7 +12,11 @@ const PHRASES = [
 ];
 
 /* ── Floating Card Shell ── */
-function Card({ children, accent = "#e8c547", style = {} }) {
+function Card({ children, accent = "#e8c547", style = {} }: {
+  children: React.ReactNode;
+  accent?: string;
+  style?: React.CSSProperties;
+}) {
   const [hovered, setHovered] = useState(false);
   return (
     <div
@@ -43,7 +47,7 @@ function Card({ children, accent = "#e8c547", style = {} }) {
 }
 
 /* ── Stat cell ── */
-function Stat({ val, label, border }) {
+function Stat({ val, label, border }: { val: string; label: string; border: boolean }) {
   return (
     <div style={{
       flex: 1, textAlign: "center",
@@ -63,7 +67,7 @@ export default function SafarHero() {
 
   useEffect(() => {
     const phrase = PHRASES[phraseIdx];
-    let timeout;
+    let timeout: ReturnType<typeof setTimeout>;
     if (typing) {
       let i = 0;
       const iv = setInterval(() => {
@@ -338,9 +342,10 @@ export default function SafarHero() {
                   alt="Paris street"
                   style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(20%) brightness(0.78)" }}
                   onError={e => {
-                    e.target.style.display = "none";
-                    e.target.parentElement.style.background = "linear-gradient(135deg,#1a1a1a,#0e0e0e)";
-                    e.target.parentElement.innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:36px">🗼</div>';
+                    const t = e.target as HTMLImageElement;
+                    t.style.display = "none";
+                    (t.parentElement as HTMLDivElement).style.background = "linear-gradient(135deg,#1a1a1a,#0e0e0e)";
+                    (t.parentElement as HTMLDivElement).innerHTML = '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:36px">🗼</div>';
                   }}
                 />
               </div>

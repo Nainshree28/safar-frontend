@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 import { Send, Sparkles, MapPin, Train, UtensilsCrossed, Wallet, Building2, User, Bot } from "lucide-react";
 
 const QUICK_PROMPTS = [
-  { icon: MapPin,           label: "Goa 5 days ₹25k",   prompt: "Plan a 5-day Goa trip under ₹25,000" },
-  { icon: Train,            label: "Best trains Goa",    prompt: "Best train routes from Delhi to Goa" },
-  { icon: UtensilsCrossed,  label: "Local food Paris",   prompt: "Local food spots in Paris for Indians" },
-  { icon: Wallet,           label: "Budget Europe",      prompt: "Budget Europe trip from India under ₹1.5L" },
-  { icon: Building2,        label: "Hotels Tokyo",       prompt: "Budget hotels in Tokyo near Shibuya" },
+  { icon: MapPin, label: "Goa 5 days ₹25k", prompt: "Plan a 5-day Goa trip under ₹25,000" },
+  { icon: Train, label: "Best trains Goa", prompt: "Best train routes from Delhi to Goa" },
+  { icon: UtensilsCrossed, label: "Local food Paris", prompt: "Local food spots in Paris for Indians" },
+  { icon: Wallet, label: "Budget Europe", prompt: "Budget Europe trip from India under ₹1.5L" },
+  { icon: Building2, label: "Hotels Tokyo", prompt: "Budget hotels in Tokyo near Shibuya" },
 ];
 
 const INITIAL_MESSAGES = [
@@ -25,7 +25,7 @@ const INITIAL_MESSAGES = [
 ];
 
 /* ── Inline markdown renderer (bold only) ── */
-function RenderMessage({ text }) {
+function RenderMessage({ text }: { text: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
       {text.split("\n").map((line, i) => {
@@ -54,7 +54,7 @@ function RenderMessage({ text }) {
 
 export default function AIChatSection() {
   const router = useRouter();
-  const chatEndRef = useRef(null);
+  const chatEndRef = useRef<HTMLDivElement>(null);
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [messages, setMessages] = useState(INITIAL_MESSAGES);
@@ -63,7 +63,7 @@ export default function AIChatSection() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
-  const sendMessage = (text) => {
+  const sendMessage = (text: string) => {
     if (!text.trim()) return;
     const next = [...messages, { role: "user", content: text }];
     setMessages(next);

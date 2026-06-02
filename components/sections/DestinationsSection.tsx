@@ -62,13 +62,13 @@ const DESTINATIONS = [
   },
 ];
 
-function formatBudget(n) {
+function formatBudget(n: number): string {
   if (n >= 100000) return `₹${(n / 100000).toFixed(1)}L`;
   if (n >= 1000) return `₹${(n / 1000).toFixed(0)}K`;
   return `₹${n}`;
 }
 
-function DestCard({ dest }) {
+function DestCard({ dest }: { dest: typeof DESTINATIONS[0] }) {
   return (
     <Link
       href={`/plan?destination=${dest.id}`}
